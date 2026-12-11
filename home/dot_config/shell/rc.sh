@@ -13,9 +13,11 @@ export EDITOR=vim
 export VISUAL="$EDITOR"
 
 # Start tmux, or reattach to the "main" session, in interactive shells.
-# Escape hatch if tmux ever breaks: `ssh -t <host> sh` skips this file.
+# If tmux fails to start, stay in the plain shell instead of disconnecting.
+# Escape hatch anyway: `ssh -t <host> sh` skips this file.
 # (Old BusyBox, e.g. on the router, has no `command`: fall back to `which`.)
 case $- in *i*) ;; *) return ;; esac
 if [ -z "$TMUX" ] && { command -v tmux || which tmux; } >/dev/null 2>&1; then
-    exec tmux new-session -A -s main
+    tmux new-session -A -s main && exit
+    echo "tmux failed to start; continuing in a plain shell." >&2
 fi
