@@ -4,7 +4,7 @@
 "  CHEAT SHEET — my custom shortcuts (leader = Space)
 "    Space w      save              Space q      quit
 "    Space e      file sidebar      Space t      terminal (bottom)
-"    Space v      reload this vimr  Space h      clear search highlight
+"    Space v      reload vimrc      Space h      clear search highlight
 "    Ctrl-h/j/k/l move between split windows
 "  Built-in things worth remembering:
 "    Ctrl-n       autocomplete word (in insert mode)
@@ -36,8 +36,7 @@ set wildmenu                  " visual menu when Tab-completing :COMmands
 set wildmode=longest:full,full
 set list listchars=tab:»\ ,trail:·   " show tabs and trailing spaces (Python cares!)
 set background=dark
-let g:gruvbox_contrast_dark = "hard"
-silent! colorscheme gruvbox   " nice theme (silent! = no error if missing)
+silent! colorscheme retrobox
 
 " ---------- Mouse (works over SSH) ----------
 set mouse=a                   " click, scroll, drag split borders
