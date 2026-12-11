@@ -37,8 +37,8 @@ set wildmenu                  " visual menu when Tab-completing :COMmands
 set wildmode=longest:full,full
 set list listchars=tab:»\ ,trail:·   " show tabs and trailing spaces (Python cares!)
 set background=dark
-silent! colorscheme gruvbox   " nice theme (silent! = no error if missing)
 let g:gruvbox_contrast_dark = "hard"
+silent! colorscheme gruvbox   " nice theme (silent! = no error if missing)
 
 " ---------- Mouse (works over SSH) ----------
 set mouse=a                   " click, scroll, drag split borders
