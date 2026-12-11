@@ -1,0 +1,11 @@
+{{- if stat "/jffs/scripts/post-mount" -}}
+#!/bin/sh
+# Router only: hook scripts/boot.sh into post-mount so ~ is rebuilt after reboot.
+HOOK=/jffs/scripts/post-mount
+LINE='[ "$1" = {{ dir .chezmoi.workingTree }} ] && sh {{ .chezmoi.workingTree }}/scripts/boot.sh &'
+
+grep -qF "$LINE" "$HOOK" && exit 0
+# Insert right after the shebang, before amtm's lines.
+{ head -n 1 "$HOOK"; echo "$LINE"; echo; tail -n +2 "$HOOK"; } >/tmp/post-mount.new &&
+    cat /tmp/post-mount.new >"$HOOK" && rm /tmp/post-mount.new
+{{ end -}}
