@@ -4,8 +4,7 @@
 "  CHEAT SHEET — my custom shortcuts (leader = Space)
 "    Space w      save              Space q      quit
 "    Space e      file sidebar      Space t      terminal (bottom)
-"    Space r      run Python file   Space h      clear search highlight
-"    Space v      reload this vimrc
+"    Space v      reload this vimr  Space h      clear search highlight
 "    Ctrl-h/j/k/l move between split windows
 "  Built-in things worth remembering:
 "    Ctrl-n       autocomplete word (in insert mode)
