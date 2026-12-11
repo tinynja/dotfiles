@@ -1,0 +1,6 @@
+# Safety net: Vim runtime files that must never be committed,
+# in case stow links ~/.vim directly into this repo.
+vim/.vim/undo/
+vim/.vim/swap/
+vim/.vim/.netrwhist
+*.swp

@@ -60,15 +60,19 @@ set splitbelow splitright     " new splits open below / to the right
 set completeopt=menuone,longest
 set shortmess+=c              " no noisy completion messages
 
-" ---------- Undo & swap files (kept OUT of your projects) ----------
-for s:dir in ['undo', 'swap']
-  if !isdirectory($HOME . '/.vim/' . s:dir)
-    call mkdir($HOME . '/.vim/' . s:dir, 'p')
+" ---------- Undo, swap & netrw history (kept OUT of projects and ~/.vim) ----------
+" Stored in ~/.local/state/vim, not ~/.vim: on a fresh machine stow may
+" symlink ~/.vim straight into this repo, and these files would land in git.
+let s:state = $HOME . '/.local/state/vim'
+for s:dir in ['undo', 'swap', 'netrw']
+  if !isdirectory(s:state . '/' . s:dir)
+    call mkdir(s:state . '/' . s:dir, 'p')
   endif
 endfor
 set undofile                  " undo history survives closing the file
-set undodir=~/.vim/undo//
-set directory=~/.vim/swap//
+let &undodir   = s:state . '/undo//'
+let &directory = s:state . '/swap//'
+let g:netrw_home = s:state . '/netrw'   " where netrw keeps .netrwhist
 
 " ---------- File explorer (built-in netrw) ----------
 let g:netrw_banner = 0        " hide the help banner
