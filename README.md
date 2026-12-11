@@ -1,9 +1,11 @@
 # dotfiles
 
-Organized by app. Each folder is a GNU Stow package.
+Managed with [chezmoi](https://www.chezmoi.io/). `home/` maps to `~`.
 
-## Install on a new machine
-    sudo apt install git stow
-    git clone --recurse-submodules <repo-url> ~/dotfiles
-    cd ~/dotfiles
-    stow vim        # repeat for each package you want
+## Install
+    sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin
+    chezmoi init --apply --source ~/dotfiles https://github.com/tinynja/dotfiles.git
+
+## Usage
+    chezmoi diff
+    chezmoi apply

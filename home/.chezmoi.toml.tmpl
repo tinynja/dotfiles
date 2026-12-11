@@ -1,0 +1,4 @@
+# Use this repo clone as the source, wherever it lives.
+sourceDir = {{ .chezmoi.workingTree | quote }}
+# Link plain files into ~ so editing ~/.vimrc edits the repo.
+mode = "symlink"

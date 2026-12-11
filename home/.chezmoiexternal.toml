@@ -1,0 +1,6 @@
+[".vim/pack/plugins/start/gruvbox"]
+    type = "archive"
+    url = "https://github.com/morhetz/gruvbox/archive/refs/heads/master.tar.gz"
+    exact = true
+    refreshPeriod = "168h"
+    stripComponents = 1

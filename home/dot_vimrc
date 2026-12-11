@@ -1,5 +1,5 @@
 " =====================================================================
-"  My vimrc — managed in ~/dotfiles (stow package: vim)
+"  My vimrc — managed in ~/dotfiles with chezmoi
 " =====================================================================
 "  CHEAT SHEET — my custom shortcuts (leader = Space)
 "    Space w      save              Space q      quit
@@ -61,8 +61,7 @@ set completeopt=menuone,longest
 set shortmess+=c              " no noisy completion messages
 
 " ---------- Undo, swap & netrw history (kept OUT of projects and ~/.vim) ----------
-" Stored in ~/.local/state/vim, not ~/.vim: on a fresh machine stow may
-" symlink ~/.vim straight into this repo, and these files would land in git.
+" Stored in ~/.local/state/vim, separate from config and the dotfiles repo.
 let s:state = $HOME . '/.local/state/vim'
 for s:dir in ['undo', 'swap', 'netrw']
   if !isdirectory(s:state . '/' . s:dir)
