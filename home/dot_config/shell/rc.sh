@@ -19,6 +19,14 @@ if [ -r /proc/$$/environ ]; then
     unset t
 fi
 
+# Router (Asuswrt has /jffs): red hostname, blue path. Its BusyBox can't expand
+# variables in PS1, so colours are baked in here.
+if [ -d /jffs ]; then
+    e=$(printf '\033')
+    PS1="\[$e[1;31m\]\h\[$e[0m\]:\[$e[1;34m\]\w\[$e[0m\] \\$ "
+    unset e
+fi
+
 # Start tmux, or reattach to the "main" session, in interactive shells.
 # If tmux fails to start, stay in the plain shell instead of disconnecting.
 # Escape hatch anyway: `ssh -t <host> sh` skips this file.
