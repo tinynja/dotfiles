@@ -12,6 +12,13 @@ MY_RC_LOADED=1
 export EDITOR=vim
 export VISUAL="$EDITOR"
 
+# Entware's /opt/etc/profile forces TERM=xterm: restore the TERM this shell started with.
+if [ -r /proc/$$/environ ]; then
+    t=$(tr '\0' '\n' < /proc/$$/environ | sed -n 's/^TERM=//p')
+    [ -n "$t" ] && export TERM="$t"
+    unset t
+fi
+
 # Start tmux, or reattach to the "main" session, in interactive shells.
 # If tmux fails to start, stay in the plain shell instead of disconnecting.
 # Escape hatch anyway: `ssh -t <host> sh` skips this file.
