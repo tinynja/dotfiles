@@ -1,0 +1,6 @@
+[".vim/pack/plugins/start/vim-caddyfile"]
+    type = "archive"
+    url = "https://github.com/isobit/vim-caddyfile/archive/refs/heads/master.tar.gz"
+    exact = true
+    refreshPeriod = "168h"
+    stripComponents = 1
