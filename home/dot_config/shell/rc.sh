@@ -5,6 +5,9 @@
 [ -n "$MY_RC_LOADED" ] && return
 MY_RC_LOADED=1
 
+# Aliases
+alias iperf=iperf3
+
 # Some systems (e.g. ASUS routers) default to umask 000: world-writable files.
 [ "$(umask)" = 0000 ] && umask 022
 
