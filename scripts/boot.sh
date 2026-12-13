@@ -1,7 +1,7 @@
 #!/bin/sh
 # Rebuild ~ from this repo after a reboot, for machines whose home is in RAM.
 # Hooked into /jffs/scripts/post-mount by
-# home/.chezmoiscripts/run_onchange_router-post-mount.sh.tmpl
+# home/.chezmoiscripts/run_onchange_asuswrt-post-mount.sh.tmpl
 
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 DRIVE=$(dirname "$REPO")

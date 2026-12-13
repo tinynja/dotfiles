@@ -8,27 +8,12 @@ MY_RC_LOADED=1
 # Aliases
 alias iperf=iperf3
 
-# Some systems (e.g. ASUS routers) default to umask 000: world-writable files.
-[ "$(umask)" = 0000 ] && umask 022
-
 # Vim as the default editor
 export EDITOR=vim
 export VISUAL="$EDITOR"
 
-# Entware's /opt/etc/profile forces TERM=xterm: restore the TERM this shell started with.
-if [ -r /proc/$$/environ ]; then
-    t=$(tr '\0' '\n' < /proc/$$/environ | sed -n 's/^TERM=//p')
-    [ -n "$t" ] && export TERM="$t"
-    unset t
-fi
-
-# Router (Asuswrt has /jffs): red hostname, blue path. Its BusyBox can't expand
-# variables in PS1, so colours are baked in here.
-if [ -d /jffs ]; then
-    e=$(printf '\033')
-    PS1="\[$e[1;31m\]\h\[$e[0m\]:\[$e[1;34m\]\w\[$e[0m\] \\$ "
-    unset e
-fi
+# Platform-specific settings, each detected by a file only that platform has.
+[ -d /jffs ] && . ~/.config/shell/asuswrt.sh
 
 # Start tmux, or reattach to the "main" session, in interactive shells.
 # If tmux fails to start, stay in the plain shell instead of disconnecting.
