@@ -16,7 +16,9 @@
 " ---------- Basics ----------
 set nocompatible              " use Vim features, not old-vi behaviour
 filetype plugin indent on     " per-language settings + smart indenting
-syntax on                     " syntax highlighting
+if !exists('g:syntax_on')
+  syntax on                   " syntax highlighting (once: re-running resets colours)
+endif
 set encoding=utf-8
 set hidden                    " switch files without being forced to save
 set backspace=indent,eol,start " backspace works like you'd expect
@@ -36,8 +38,12 @@ set scrolloff=5               " keep 5 lines visible above/below cursor
 set wildmenu                  " visual menu when Tab-completing :COMmands
 set wildmode=longest:full,full
 set list listchars=tab:»\ ,trail:·   " show tabs and trailing spaces (Python cares!)
-set background=dark
-silent! colorscheme retrobox
+" Only on startup: reloading would wipe colours of plugins using `hi link`
+" (setting 'background' can reload the colour scheme too)
+if !exists('g:colors_name')
+  set background=dark
+  silent! colorscheme retrobox
+endif
 
 " Cursor shape shows the mode: block (normal), bar (insert), underline (replace)
 if exists('&t_SR')
