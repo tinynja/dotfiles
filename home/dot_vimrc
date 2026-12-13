@@ -5,6 +5,7 @@
 "    Space w      save              Space q      quit
 "    Space e      file sidebar      Space t      terminal (bottom)
 "    Space v      reload vimrc      Space h      clear search highlight
+"    Space i      toggle: Esc keeps cursor in place / steps left (Vim default)
 "    Ctrl-h/j/k/l move between split windows
 "  Built-in things worth remembering:
 "    Ctrl-n       autocomplete word (in insert mode)
@@ -38,6 +39,23 @@ set list listchars=tab:»\ ,trail:·   " show tabs and trailing spaces (Python c
 set background=dark
 silent! colorscheme retrobox
 
+" Cursor shape shows the mode: block (normal), bar (insert), underline (replace)
+if exists('&t_SR')
+  let &t_SI = "\e[6 q"
+  let &t_SR = "\e[4 q"
+  let &t_EI = "\e[2 q"
+  let &t_ti ..= "\e[2 q"      " block when Vim starts...
+  let &t_te ..= "\e[0 q"      " ...terminal's default cursor when it exits
+endif
+
+" Space i: Esc leaves the cursor where it was in insert mode instead of one step left
+" (off by default: standard Vim)
+let g:keep_cursor_on_esc = get(g:, 'keep_cursor_on_esc', 0)
+augroup keep_cursor_on_esc
+  autocmd!
+  autocmd InsertLeave * if g:keep_cursor_on_esc | execute "normal! `^" | endif
+augroup END
+
 " ---------- Mouse (works over SSH) ----------
 set mouse=a                   " click, scroll, drag split borders
 silent! set ttymouse=sgr      " mouse works in wide terminal windows too
@@ -51,6 +69,13 @@ set ignorecase smartcase      " case-insensitive unless you type a capital
 set expandtab                 " Tab key inserts spaces
 set tabstop=4 shiftwidth=4 softtabstop=4
 set autoindent
+
+" Enter or o on a comment line doesn't start a new comment line
+" (FileType, so it runs after the filetype plugins that turn it on)
+augroup no_comment_continuation
+  autocmd!
+  autocmd FileType * setlocal formatoptions-=cro
+augroup END
 
 " ---------- Windows ----------
 set splitbelow splitright     " new splits open below / to the right
@@ -86,6 +111,8 @@ nnoremap <leader>e :Lexplore<CR>
 nnoremap <leader>h :nohlsearch<CR>
 nnoremap <leader>t :botright terminal ++rows=12<CR>
 nnoremap <leader>v :source $MYVIMRC<CR>:echo "vimrc reloaded"<CR>
+nnoremap <leader>i :let g:keep_cursor_on_esc = !g:keep_cursor_on_esc<Bar>
+      \ echo g:keep_cursor_on_esc ? "Esc: cursor stays" : "Esc: cursor steps left"<CR>
 
 " Move between splits with Ctrl + h/j/k/l
 nnoremap <C-h> <C-w>h
