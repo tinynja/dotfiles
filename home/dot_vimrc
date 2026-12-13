@@ -99,6 +99,30 @@ let g:AutoPairsShortcutJump = ''
 let g:AutoPairsShortcutBackInsert = ''
 let g:AutoPairsMoveCharacter = ''
 
+" ---------- Copy: every yank also goes to your local clipboard ----------
+" Sent as OSC 52, so it works over SSH and through tmux (set-clipboard on).
+" Vim < 9.1 has no base64_encode(): use the base64 command instead.
+let s:builtin_base64 = exists('*str2blob') && exists('*base64_encode')
+if exists('*echoraw') && (s:builtin_base64 || executable('base64'))
+  function! s:Base64(lines) abort
+    if s:builtin_base64
+      return base64_encode(str2blob(a:lines))
+    endif
+    return substitute(system('base64', a:lines), '\n', '', 'g')
+  endfunction
+  function! s:CopyToLocalClipboard() abort
+    if v:event.operator !=# 'y'
+      return
+    endif
+    let lines = v:event.regcontents + (v:event.regtype ==# 'V' ? [''] : [])
+    call echoraw("\e]52;c;" . s:Base64(lines) . "\x07")
+  endfunction
+  augroup copy_to_local_clipboard
+    autocmd!
+    autocmd TextYankPost * call s:CopyToLocalClipboard()
+  augroup END
+endif
+
 " ---------- Undo, swap & netrw history (kept OUT of projects and ~/.vim) ----------
 " Stored in ~/.local/state/vim, separate from config and the dotfiles repo.
 let s:state = $HOME . '/.local/state/vim'
