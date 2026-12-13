@@ -7,6 +7,7 @@ MY_RC_LOADED=1
 
 # Aliases
 alias iperf=iperf3
+alias untar='tar -xzf'
 
 # Vim as the default editor
 export EDITOR=vim
@@ -14,6 +15,7 @@ export VISUAL="$EDITOR"
 
 # Platform-specific settings, each detected by a file only that platform has.
 [ -d /jffs ] && . ~/.config/shell/asuswrt.sh
+[ -f /etc/unraid-version ] && . ~/.config/shell/unraid.sh
 
 # Start tmux, or reattach to the "main" session, in interactive shells.
 # If tmux fails to start, stay in the plain shell instead of disconnecting.

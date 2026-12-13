@@ -1,0 +1,9 @@
+{{- if stat "/boot/config/go" -}}
+#!/bin/sh
+# Unraid only: run scripts/boot.sh from /boot/config/go so ~ is rebuilt after reboot.
+GO=/boot/config/go
+LINE='sh {{ .chezmoi.workingTree }}/scripts/boot.sh &'
+
+grep -qxF "$LINE" "$GO" ||
+    printf '\n# Dotfiles (added by chezmoi)\n%s\n' "$LINE" >>"$GO"
+{{ end -}}
