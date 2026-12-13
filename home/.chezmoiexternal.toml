@@ -4,3 +4,10 @@
     exact = true
     refreshPeriod = "168h"
     stripComponents = 1
+
+[".vim/pack/plugins/start/auto-pairs"]
+    type = "archive"
+    url = "https://github.com/jiangmiao/auto-pairs/archive/refs/heads/master.tar.gz"
+    exact = true
+    refreshPeriod = "168h"
+    stripComponents = 1

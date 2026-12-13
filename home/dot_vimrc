@@ -90,6 +90,15 @@ set splitbelow splitright     " new splits open below / to the right
 set completeopt=menuone,longest
 set shortmess+=c              " no noisy completion messages
 
+" ---------- Auto-pairs (auto-pairs plugin, see .chezmoiexternal.toml) ----------
+let g:AutoPairsCenterLine = 0           " Enter doesn't scroll the screen
+let g:AutoPairsMultilineClose = 0       " ) only steps over a ) on the same line
+let g:AutoPairsShortcutToggle = ''      " no Alt shortcuts
+let g:AutoPairsShortcutFastWrap = ''
+let g:AutoPairsShortcutJump = ''
+let g:AutoPairsShortcutBackInsert = ''
+let g:AutoPairsMoveCharacter = ''
+
 " ---------- Undo, swap & netrw history (kept OUT of projects and ~/.vim) ----------
 " Stored in ~/.local/state/vim, separate from config and the dotfiles repo.
 let s:state = $HOME . '/.local/state/vim'
