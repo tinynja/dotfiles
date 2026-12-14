@@ -1,4 +1,4 @@
-{{- /* ~/dotfiles links to this repo, unless the repo already is ~/dotfiles */ -}}
-{{- if eq .chezmoi.workingTree (joinPath .chezmoi.homeDir "dotfiles") }}
-dotfiles
+{{- /* ~/.dotfiles links to this repo, unless the repo already is ~/.dotfiles */ -}}
+{{- if eq .chezmoi.workingTree (joinPath .chezmoi.homeDir ".dotfiles") }}
+.dotfiles
 {{- end }}
