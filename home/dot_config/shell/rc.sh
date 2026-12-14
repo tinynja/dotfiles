@@ -13,9 +13,18 @@ alias untar='tar -xzf'
 export EDITOR=vim
 export VISUAL="$EDITOR"
 
+# Add $HOME/.local/bin to PATH
+case ":$PATH:" in
+    *":$HOME/.local/bin:"*) ;;
+    *) export PATH="$HOME/.local/bin:$PATH" ;;
+esac
+
 # Platform-specific settings, each detected by a file only that platform has.
 [ -d /jffs ] && . ~/.config/shell/asuswrt.sh
 [ -f /etc/unraid-version ] && . ~/.config/shell/unraid.sh
+
+# mise: activate where installed (bash only)
+[ -n "$BASH_VERSION" ] && command -v mise >/dev/null 2>&1 && eval "$(mise activate bash)"
 
 # Start tmux, or reattach to the "main" session, in interactive shells.
 # If tmux fails to start, stay in the plain shell instead of disconnecting.
