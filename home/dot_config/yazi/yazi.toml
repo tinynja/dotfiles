@@ -1,0 +1,4 @@
+# yazi.toml
+[mgr]
+ratio = [0, 2, 3]
+show_hidden = true
