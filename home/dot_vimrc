@@ -132,6 +132,7 @@ for s:dir in ['undo', 'swap', 'netrw']
   endif
 endfor
 set undofile                  " undo history survives closing the file
+set nobackup                  " no file~ copies (some system vimrcs, e.g. Unraid's, turn them on)
 let &undodir   = s:state . '/undo//'
 let &directory = s:state . '/swap//'
 let g:netrw_home = s:state . '/netrw'   " where netrw keeps .netrwhist
