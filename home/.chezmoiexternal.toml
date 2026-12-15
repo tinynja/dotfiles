@@ -11,3 +11,10 @@
     exact = true
     refreshPeriod = "168h"
     stripComponents = 1
+
+[".config/yazi/flavors/gruvbox-dark.yazi"]
+    type = "archive"
+    url = "https://github.com/bennyyip/gruvbox-dark.yazi/archive/refs/heads/main.tar.gz"
+    exact = true
+    refreshPeriod = "168h"
+    stripComponents = 1
