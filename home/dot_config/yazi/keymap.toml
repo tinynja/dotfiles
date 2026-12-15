@@ -1,0 +1,9 @@
+[[mgr.prepend_keymap]]
+on = [",", ","]
+run = ["sort size", "sort alphabetical --reverse=no"]
+desc = "Calculate folder sizes, keep alphabetical order"
+
+[[mgr.prepend_keymap]]
+on = "<Enter>"
+run = "plugin smart-enter"
+desc = "Enter the folder, or open the files"
