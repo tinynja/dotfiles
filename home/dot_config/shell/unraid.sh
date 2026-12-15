@@ -10,8 +10,8 @@ docker-shell() {
     docker exec -it $* $(if docker exec -it $* [ -e /bin/bash ]; then echo '/bin/bash'; else echo '/bin/sh'; fi);
 }
 
-alias beet='docker exec -u abc -it beets beet'
-beet-import() {
+alias beets='docker exec -u abc -it beets beet'
+beets-import() {
     local owner
     if [ $# -gt 0 ]; then
         owner=--set=owner=$1
@@ -19,17 +19,3 @@ beet-import() {
     docker exec -u abc -it beets beet import $owner /downloads
 }
 
-# Give files to nobody:users, world-writable, the way Unraid shares expect.
-fixperm() {
-    for file in "$@"; do
-        chown -Rc nobody:users "$file"
-        find "$file" -type d -exec chmod 777 -c -- {} +
-        find "$file" -type f -exec chmod 666 -c -- {} +
-    done
-}
-
-# /boot can't hold executables: copy my scripts into RAM.
-reload-scripts() {
-    cp /boot/config/scripts/* /usr/local/bin/
-    chmod +x /usr/local/bin/*
-}
