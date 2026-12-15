@@ -5,3 +5,5 @@
 	defaultBranch = main
 [push]
 	autoSetupRemote = true
+[core]
+    pager = (diff-so-fancy || cat) 2>/dev/null | less -RF
